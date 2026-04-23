@@ -1,0 +1,239 @@
+/* Blueprint Aesthetic CSS */
+:root {
+    --blueprint-bg: #003366;
+    --blueprint-line: rgba(255, 255, 255, 0.2);
+    --blueprint-text: #ffffff;
+    --blueprint-accent: #66b2ff;
+    --blueprint-highlight: #ffcc00;
+    --font-main: "Courier New", Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--blueprint-bg);
+    color: var(--blueprint-text);
+    font-family: var(--font-main);
+    background-image:
+        linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    background-color: rgba(0, 30, 60, 0.8);
+    padding: 15px 30px;
+    border-bottom: 2px solid var(--blueprint-accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    background: transparent;
+    color: var(--blueprint-text);
+    border: 1px solid var(--blueprint-accent);
+    padding: 8px 16px;
+    font-family: var(--font-main);
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.tab-btn:hover {
+    background: rgba(102, 178, 255, 0.2);
+}
+
+.tab-btn.active {
+    background: var(--blueprint-accent);
+    color: #001a33;
+    font-weight: bold;
+}
+
+.content-area {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.module {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.module.hidden {
+    display: none;
+}
+
+.split-layout {
+    display: flex;
+    gap: 30px;
+    height: 100%;
+}
+
+.controls-panel {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 25px;
+    border: 1px solid var(--blueprint-accent);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 450px;
+}
+
+h2 {
+    font-size: 20px;
+    border-bottom: 1px solid var(--blueprint-accent);
+    padding-bottom: 10px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.control-group span {
+    color: var(--blueprint-highlight);
+    font-weight: bold;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--blueprint-highlight);
+    cursor: pointer;
+    margin-top: -6px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.results {
+    margin-top: 10px;
+    flex-grow: 1;
+}
+
+.results h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--blueprint-accent);
+}
+
+.edu-content {
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 4px;
+    border-left: 3px solid var(--blueprint-accent);
+}
+
+.edu-content h3 {
+    font-size: 16px;
+    color: var(--blueprint-accent);
+    margin-bottom: 8px;
+    margin-top: 10px;
+}
+
+.edu-content h3:first-child {
+    margin-top: 0;
+}
+
+.edu-content p {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.math-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-left: 3px solid var(--blueprint-highlight);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.action-btn {
+    background: var(--blueprint-highlight);
+    color: #000;
+    border: none;
+    padding: 12px;
+    font-family: var(--font-main);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: background 0.2s, box-shadow 0.2s;
+    margin-top: auto;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+}
+
+.action-btn:hover {
+    background: #ffdb4d;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+}
+
+.canvas-panel {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--blueprint-accent);
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(102, 178, 255, 0.1);
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.4));
+}

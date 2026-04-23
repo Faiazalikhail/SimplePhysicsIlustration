@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Blueprint Interactions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <h1>Physics Blueprint Explorer</h1>
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="module-well">Stone in Well</button>
+            <button class="tab-btn" data-target="module-scooter">Scooter Braking</button>
+            <button class="tab-btn" data-target="module-arrow">Arrow & Apple</button>
+        </nav>
+    </header>
+
+    <main class="content-area">
+        <!-- Module 1: Stone in Well -->
+        <section id="module-well" class="module active">
+            <div class="split-layout">
+                <div class="controls-panel">
+                    <h2>Module 1: Stone in a Well</h2>
+                    <p class="description">Calculate the depth of a well given the total time it takes for a dropped stone to hit the water and for the sound to return to the top.</p>
+
+                    <div class="control-group">
+                        <label for="well-time">Total Time (s): <span id="well-time-val">2.3</span></label>
+                        <input type="range" id="well-time" min="0.1" max="10.0" step="0.1" value="2.3">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="well-gravity">Gravity (m/s²): <span id="well-gravity-val">9.81</span></label>
+                        <input type="range" id="well-gravity" min="1.0" max="25.0" step="0.01" value="9.81">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="well-sound">Speed of Sound (m/s): <span id="well-sound-val">340.29</span></label>
+                        <input type="range" id="well-sound" min="300.0" max="400.0" step="0.1" value="340.29">
+                    </div>
+
+                    <div class="results">
+                        <h3>Equations & Results</h3>
+                        <div id="well-equations" class="math-box">
+                            <!-- Equations injected by JS -->
+                        </div>
+                    </div>
+
+                    <button id="btn-animate-well" class="action-btn">Play Animation</button>
+
+                    <div class="edu-content">
+                        <h3>Tips & Tricks</h3>
+                        <p>- <strong>Tip:</strong> The quadratic formula is required here because the total time is a mix of a falling object (time squared) and a traveling sound wave (linear time).</p>
+                        <h3>Questions for Learners</h3>
+                        <p>- What happens if you decrease the speed of sound? Does the apparent depth increase or decrease?</p>
+                    </div>
+                </div>
+                <div class="canvas-panel">
+                    <canvas id="canvas-well" width="600" height="600"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 2: Scooter Braking -->
+        <section id="module-scooter" class="module hidden">
+            <div class="split-layout">
+                <div class="controls-panel">
+                    <h2>Module 2: Scooter Braking</h2>
+                    <p class="description">Calculate the stopping distance of a scooter and determine if it stops in time before hitting a pedestrian.</p>
+
+                    <div class="control-group">
+                        <label for="scooter-v0">Initial Velocity (m/s): <span id="scooter-v0-val">10</span></label>
+                        <input type="range" id="scooter-v0" min="1" max="30" step="0.5" value="10">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="scooter-a">Deceleration (m/s²): <span id="scooter-a-val">-3.5</span></label>
+                        <input type="range" id="scooter-a" min="-10" max="-0.5" step="0.1" value="-3.5">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="scooter-d">Distance to Pedestrian (m): <span id="scooter-d-val">15</span></label>
+                        <input type="range" id="scooter-d" min="5" max="50" step="1" value="15">
+                    </div>
+
+                    <div class="results">
+                        <h3>Equations & Results</h3>
+                        <div id="scooter-equations" class="math-box">
+                            <!-- Equations injected by JS -->
+                        </div>
+                    </div>
+
+                    <button id="btn-animate-scooter" class="action-btn">Play Animation</button>
+
+                    <div class="edu-content">
+                        <h3>Tips & Tricks</h3>
+                        <p>- <strong>Tip:</strong> Braking distance grows quadratically with initial velocity. Doubling your speed quadruples your stopping distance!</p>
+                        <h3>Questions for Learners</h3>
+                        <p>- If you want to stop in half the distance, by how much do you need to decrease your speed or increase your braking deceleration?</p>
+                    </div>
+                </div>
+                <div class="canvas-panel">
+                    <canvas id="canvas-scooter" width="600" height="600"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 3: Arrow & Apple -->
+        <section id="module-arrow" class="module hidden">
+            <div class="split-layout">
+                <div class="controls-panel">
+                    <h2>Module 3: Arrow & Apple</h2>
+                    <p class="description">Calculate the required initial vertical speed for an apple thrown by an assistant to be hit exactly by an arrow fired by an archer.</p>
+
+                    <div class="control-group">
+                        <label for="arrow-v0">Arrow Initial Velocity (m/s): <span id="arrow-v0-val">25</span></label>
+                        <input type="range" id="arrow-v0" min="5" max="50" step="1" value="25">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="arrow-angle">Launch Angle (°): <span id="arrow-angle-val">45</span></label>
+                        <input type="range" id="arrow-angle" min="10" max="80" step="1" value="45">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="arrow-dist">Distance to Assistant (m): <span id="arrow-dist-val">30</span></label>
+                        <input type="range" id="arrow-dist" min="5" max="60" step="1" value="30">
+                    </div>
+
+                    <div class="results">
+                        <h3>Equations & Results</h3>
+                        <div id="arrow-equations" class="math-box">
+                            <!-- Equations injected by JS -->
+                        </div>
+                    </div>
+
+                    <button id="btn-animate-arrow" class="action-btn">Play Animation</button>
+
+                    <div class="edu-content">
+                        <h3>Tips & Tricks</h3>
+                        <p>- <strong>Trick:</strong> This demonstrates the "Monkey and Hunter" problem. As long as the archer aims directly at the apple, and the apple begins free-falling at the exact moment the arrow is fired, they will always collide regardless of initial velocity (as long as it reaches before hitting the ground).</p>
+                        <h3>Questions for Learners</h3>
+                        <p>- Why does the horizontal velocity of the arrow not affect the height at which the collision occurs?</p>
+                    </div>
+                </div>
+                <div class="canvas-panel">
+                    <canvas id="canvas-arrow" width="600" height="600"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/well.js"></script>
+    <script src="js/scooter.js"></script>
+    <script src="js/arrow.js"></script>
+</body>
+</html>
